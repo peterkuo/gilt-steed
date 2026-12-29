@@ -1,12 +1,12 @@
 {
-  "name": "gilt-steed",
-  "short_name": "gilt-steed",
+  "name": "Gilt Fox & Steed",
+  "short_name": "Gilt Steed",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#bfb8ad",
+  "theme_color": "#bfb8ad",
   "icons": [
     {
       "src": "./icons/app-192.png",

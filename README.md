@@ -1,6 +1,8 @@
-# gilt-steed
+# Gilt Fox & Steed（馬上狐）
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+A full-screen, tactile 24K fire-gilt bronze desk sculpture of a Tang Dynasty steed carrying an auspicious perched little fox (“Ma Shang Hu”, a Chinese homophone for immediate good fortune) atop a precision ball-bearing turntable stand — built for iPhone, iPad, Android phones and tablets, and desktop browsers with zero external 3D models or image assets.
+
+Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin the bronze flywheel on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to show or hide the top bar.
 
 ## Page views
 
@@ -16,7 +18,7 @@ With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open
 
 For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
+Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language and bearing sound preferences are saved locally.
 
 ## Version history
 
@@ -31,15 +33,14 @@ Use Node.js 22.15+ or 24+ and Git. Run from the project root.
 ```sh
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
+node tools/state-test.mjs
 node tools/preview.mjs
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
+Open [the preview](http://127.0.0.1:4173/). All 18 localized display names are maintained in `tools/directory-names.json`.
 
 ## Author and license
 
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md) · [Product Story](docs/PRODUCT-STORY.md)
