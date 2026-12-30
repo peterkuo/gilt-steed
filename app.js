@@ -1408,6 +1408,18 @@
     if (!inside) dialog.close();
   });
 
+  // --- Real Photo Optical Backdrop & Framing Lock (v002) ---
+  const backdrop = typeof createRealBackdrop === 'function' ? createRealBackdrop({
+    slug: 'gilt-steed',
+    mode: 'webgl',
+    dialog,
+    stageEl: stage,
+    showToast,
+    onChange: () => requestFrame(),
+    onEnterFraming: () => hideChrome(),
+    onExitFraming: () => scheduleChromeHide(2600)
+  }) : null;
+
   // --- Procedural Web Audio Brass Ball-Bearing Resonance Synthesizer (R192 / R194) ---
   let audioCtx = null;
   let audioNodes = null;
@@ -1584,7 +1596,7 @@
     : HERO_ANGLE - computeGlideDisplacement(OPENING_OMEGA);
   const sim = createTurntableSim(openingStartAngle, reducedMotion ? 0 : OPENING_OMEGA);
 
-  globalThis.webAppCanReload = () => !sim.state.dragging;
+  globalThis.webAppCanReload = () => !sim.state.dragging && !(backdrop && backdrop.isFraming());
 
   // Deterministic angle setter for automated multi-angle visual QA
   globalThis.__giltSteedSetAngle = (angleRad, omegaRad = 0) => {
@@ -1821,21 +1833,23 @@
   // Check if pointer hits the lower rotating stand or the gilt sculpture (generous thumb hit zone!)
   function isOnStandOrSculpture(clientX, clientY) {
     const rect = stage.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
+    const [ox, oy] = backdrop ? backdrop.toObjectClient(clientX, clientY, rect) : [clientX, clientY];
+    const px = ox - rect.left;
+    const py = oy - rect.top;
+    const poseScale = (backdrop && backdrop.isActive()) ? Math.max(0.25, backdrop.getPose().objScale || 1) : 1;
 
     // 1. Wide ergonomic hit zone around the lower knurled gilt rotating stand (y = -0.28, R = 0.88)
     const [standX, standY, standScale] = worldToScreen(0, -0.28, 0);
-    const standHalfW = 0.96 * standScale + 26;
-    const standHalfH = 0.34 * standScale + 24;
+    const standHalfW = 0.96 * standScale + 26 / poseScale;
+    const standHalfH = 0.34 * standScale + 24 / poseScale;
     if (Math.abs(px - standX) <= standHalfW && Math.abs(py - standY) <= standHalfH) {
       return 'stand';
     }
 
     // 2. Sculpture body envelope (y = 0.58, R = 0.86)
     const [bodyX, bodyY, bodyScale] = worldToScreen(0, 0.58, 0);
-    const bodyHalfW = 0.88 * bodyScale + 18;
-    const bodyHalfH = 0.92 * bodyScale + 18;
+    const bodyHalfW = 0.88 * bodyScale + 18 / poseScale;
+    const bodyHalfH = 0.92 * bodyScale + 18 / poseScale;
     if (Math.abs(px - bodyX) <= bodyHalfW && Math.abs(py - bodyY) <= bodyHalfH) {
       return 'sculpture';
     }
@@ -1860,8 +1874,9 @@
       // Pressing down immediately steadies the bronze flywheel under your finger
       sim.state.omega *= 0.12;
       const [, , standScale] = worldToScreen(0, -0.26, 0);
+      const poseScale = (backdrop && backdrop.isActive()) ? Math.max(0.25, backdrop.getPose().objScale || 1) : 1;
       // Horizontal drag sensitivity calibrated so dragging across the stand diameter rotates ~120 deg (natural 1:1 rim travel!)
-      const radPerPx = 1.0 / Math.max(55, 0.76 * standScale);
+      const radPerPx = 1.0 / Math.max(55, 0.76 * standScale * poseScale);
       activeDrag = {
         pointerId: event.pointerId,
         interactive: true,
@@ -2118,6 +2133,12 @@
   uniform float uTanHalfFov;
   uniform mat4 uLightVP;
   uniform sampler2D uShadowTex;
+  uniform int uHasBg;
+  uniform sampler2D uBgSharp;
+  uniform sampler2D uBgBlur;
+  uniform float uBgBlurAmt;
+  uniform vec4 uBgUv;
+  uniform vec4 uObjTrans;
 
   out vec4 fragColor;
 
@@ -2127,6 +2148,13 @@
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
     p3 += dot(p3, p3.yzx + 33.33);
     return fract((p3.x + p3.y) * p3.z);
+  }
+
+  vec3 sampleRealBg(vec2 suv, float extraBlur) {
+    vec2 iuv = clamp(suv * uBgUv.xy + uBgUv.zw, 0.001, 0.999);
+    vec3 s = texture(uBgSharp, iuv).rgb;
+    vec3 b = texture(uBgBlur, iuv).rgb;
+    return mix(s, b, clamp(uBgBlurAmt + extraBlur, 0.0, 1.0));
   }
 
   float sampleDeskShadow(vec3 wp) {
@@ -2157,8 +2185,32 @@
   }
 
   void main() {
-    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+    float objScale = max(0.25, uObjTrans.z);
+    vec2 objFrag = (gl_FragCoord.xy - (vec2(0.5) + uObjTrans.xy) * uRes) / objScale + 0.5 * uRes;
+    vec2 uv = (objFrag - 0.5 * uRes) / uRes.y;
     vec3 rd = normalize(uCamFwd + (uv.x * 2.0 * uTanHalfFov) * uCamRight + (uv.y * 2.0 * uTanHalfFov) * uCamUp);
+
+    if (uHasBg == 1) {
+      // Bypass tonemap + gamma on real photo backdrop so colors stay true and far edges have 100% zero boundary!
+      vec2 screenUV = gl_FragCoord.xy / uRes;
+      vec3 realBg = sampleRealBg(screenUV, 0.0);
+      if (rd.y < -0.001) {
+        float t = (Y_DESK - uCamPos.y) / rd.y;
+        if (t > 0.05 && t < 32.0) {
+          vec3 wp = uCamPos + rd * t;
+          float r = length(wp.xz);
+          float underAO = mix(0.10, 1.0, smoothstep(0.86, 1.06, r));
+          float castSh = sampleDeskShadow(wp);
+          float fade = smoothstep(2.0, 5.6, r);
+          float occ = mix(underAO * castSh, 1.0, fade);
+          vec3 goldWarm = vec3(0.065, 0.044, 0.014) * exp(-max(0.0, r - 0.85) * 2.0) * (1.0 - fade);
+          realBg = clamp(realBg * mix(1.0, occ, 0.93) + realBg * goldWarm, 0.0, 1.0);
+        }
+      }
+      float dither = (hash12(gl_FragCoord.xy) - 0.5) / 255.0;
+      fragColor = vec4(clamp(realBg + dither, 0.0, 1.0), 1.0);
+      return;
+    }
 
     vec2 screenNorm = (gl_FragCoord.xy / uRes) - vec2(0.5, 0.54);
     float vig = clamp(length(screenNorm * vec2(0.95, 1.06)), 0.0, 1.0);
@@ -2193,6 +2245,7 @@
   uniform mat4 uViewProj;
   uniform mat4 uLightVP;
   uniform vec2 uRotCS;
+  uniform vec4 uObjTrans;
 
   out vec3 vLocalPos;
   out vec3 vLocalNorm;
@@ -2220,7 +2273,10 @@
     vCavityAO = aAoMat.x;
     vMatId = aAoMat.y;
     vShadowCoord = uLightVP * vec4(wp + wn * 0.004, 1.0);
-    gl_Position = uViewProj * vec4(wp, 1.0);
+    vec4 clip = uViewProj * vec4(wp, 1.0);
+    float objScale = max(0.25, uObjTrans.z);
+    clip.xy = clip.xy * objScale + uObjTrans.xy * 2.0 * clip.w;
+    gl_Position = clip;
   }`;
 
   const MESH_FRAG = `#version 300 es
@@ -2235,9 +2291,19 @@
   in vec4 vShadowCoord;
 
   uniform vec3 uCamPos;
+  uniform vec3 uCamRight;
+  uniform vec3 uCamUp;
   uniform vec3 uKeyLight;
   uniform vec2 uRotCS;
   uniform sampler2D uShadowTex;
+  uniform int uHasBg;
+  uniform sampler2D uBgSharp;
+  uniform sampler2D uBgBlur;
+  uniform float uBgBlurAmt;
+  uniform vec4 uBgUv;
+  uniform vec3 uEnvAvg;
+  uniform vec3 uEnvTop;
+  uniform vec3 uEnvBot;
 
   out vec4 fragColor;
 
@@ -2268,7 +2334,7 @@
     );
   }
 
-  // Fixed Museum Photography Studio Softbox HDR Environment (Stationary in World Space!)
+  // Fixed Museum Photography Studio Softbox HDR Environment (or Real Photo Optical Reflection!)
   // Positioned off-zenith so horizontal decks retain rich 24K imperial gold modeling while vertical muscles gleam!
   vec3 evalStudioEnv(vec3 rd, float rough) {
     float up = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
@@ -2279,27 +2345,40 @@
     sky *= (1.0 - 0.70 * negFill);
 
     float blur = mix(0.07, 0.44, rough);
+    vec3 softboxLights = vec3(0.0);
 
     // 1. Primary Front-Left-High Studio Softbox (shifted off zenith so flat N=(0,1,0) decks glow rich gold, never blown cream)
     if (rd.y > 0.04) {
       vec2 uvTop = rd.xz / max(0.14, rd.y);
       vec2 sb = abs(uvTop - vec2(-0.56, 0.58)) - vec2(0.58, 0.42);
       float mask = 1.0 - smoothstep(-0.04, blur, max(sb.x, sb.y));
-      sky += vec3(2.85, 2.68, 2.40) * mask;
+      softboxLights += vec3(2.85, 2.68, 2.40) * mask;
     }
 
     // 2. Right & Left Vertical Rim Stripboxes (catch arched neck, fox ears, legs & 36-flute knurled stand!)
     float vBand = smoothstep(-0.48, -0.12, rd.y) * (1.0 - smoothstep(0.50, 0.86, rd.y));
     float rightAz = smoothstep(0.73 - blur * 0.4, 0.94, dot(normalize(rd.xz + vec2(1e-5)), normalize(vec2(0.82, 0.57))));
     float leftAz = smoothstep(0.75 - blur * 0.4, 0.95, dot(normalize(rd.xz + vec2(1e-5)), normalize(vec2(-0.84, 0.54))));
-    sky += vec3(2.15, 2.02, 1.80) * vBand * rightAz;
-    sky += vec3(1.55, 1.52, 1.48) * vBand * leftAz;
+    softboxLights += vec3(2.15, 2.02, 1.80) * vBand * rightAz;
+    softboxLights += vec3(1.55, 1.52, 1.48) * vBand * leftAz;
 
     // 3. Back-top warm museum kicker
     float backRim = smoothstep(0.76 - blur * 0.3, 0.95, dot(rd, normalize(vec3(0.28, 0.58, -0.76))));
-    sky += vec3(1.75, 1.50, 1.12) * backRim;
+    softboxLights += vec3(1.75, 1.50, 1.12) * backRim;
 
-    return sky;
+    if (uHasBg == 1) {
+      float rx = dot(rd, uCamRight);
+      float ry = dot(rd, uCamUp);
+      vec2 ruv = clamp(vec2(0.5 + 0.44 * rx, 0.5 + 0.44 * ry), 0.02, 0.98);
+      vec2 envUv = clamp(ruv * uBgUv.xy + uBgUv.zw, 0.002, 0.998);
+      float blurMix = clamp(0.45 + rough * 1.15, 0.35, 0.96);
+      vec3 photoSrgb = mix(texture(uBgSharp, envUv).rgb, texture(uBgBlur, envUv).rgb, blurMix);
+      vec3 photoLin = pow(max(photoSrgb, vec3(0.0)), vec3(2.2)) * 1.48;
+      vec3 envTint = mix(vec3(1.0), clamp(pow(max(uEnvAvg, vec3(0.08)), vec3(2.2)) * 2.4 + uEnvTop * 0.16 + uEnvBot * 0.10, 0.62, 1.48), 0.30);
+      return photoLin * envTint + softboxLights * 0.44;
+    }
+
+    return sky + softboxLights;
   }
 
   // Tang Auspicious Cloud-Scroll & Key-Fret Brocade Relief Heightfield on Saddle Blanket
@@ -2399,7 +2478,8 @@
       vec3 H = normalize(uKeyLight + V);
       float spec = pow(max(0.0, dot(N, H)), 42.0) * (1.0 - rough) * 0.45 * sh;
 
-      vec3 col = alb * diff * 2.1 + envCol * clearFres * ao * 0.55 + vec3(0.96, 0.88, 0.76) * spec;
+      vec3 roomTint = uHasBg == 1 ? mix(vec3(1.0), clamp(uEnvAvg * 1.55, 0.74, 1.30), 0.24) : vec3(1.0);
+      vec3 col = alb * diff * 2.1 * roomTint + envCol * clearFres * ao * 0.55 + vec3(0.96, 0.88, 0.76) * spec;
       col = pow(acesTonemap(col), vec3(1.0 / 2.2));
       fragColor = vec4(col, 1.0);
       return;
@@ -2542,7 +2622,8 @@
     metalCol += glintTint * specTight * fres + f0Gold * specBroad * ndl;
 
     // Antique dark umber bronze patina nestled in deep carved crevices (vec3(0.18, 0.11, 0.05))
-    vec3 antiquePatina = vec3(0.175, 0.108, 0.048) * (0.32 + 0.75 * ndl * sh + 0.25 * clamp(N.y * 0.5 + 0.5, 0.0, 1.0));
+    vec3 patinaRoomTint = uHasBg == 1 ? mix(vec3(1.0), clamp(uEnvAvg * 1.55, 0.74, 1.30), 0.24) : vec3(1.0);
+    vec3 antiquePatina = vec3(0.175, 0.108, 0.048) * patinaRoomTint * (0.32 + 0.75 * ndl * sh + 0.25 * clamp(N.y * 0.5 + 0.5, 0.0, 1.0));
     vec3 col = mix(antiquePatina, metalCol, mix(0.26, 1.0, patinaCrevice));
 
     col = pow(acesTonemap(col), vec3(1.0 / 2.2));
@@ -2644,15 +2725,32 @@
       uCamFwd: gl.getUniformLocation(deskProg, 'uCamFwd'),
       uTanHalfFov: gl.getUniformLocation(deskProg, 'uTanHalfFov'),
       uLightVP: gl.getUniformLocation(deskProg, 'uLightVP'),
-      uShadowTex: gl.getUniformLocation(deskProg, 'uShadowTex')
+      uShadowTex: gl.getUniformLocation(deskProg, 'uShadowTex'),
+      uHasBg: gl.getUniformLocation(deskProg, 'uHasBg'),
+      uBgSharp: gl.getUniformLocation(deskProg, 'uBgSharp'),
+      uBgBlur: gl.getUniformLocation(deskProg, 'uBgBlur'),
+      uBgBlurAmt: gl.getUniformLocation(deskProg, 'uBgBlurAmt'),
+      uBgUv: gl.getUniformLocation(deskProg, 'uBgUv'),
+      uObjTrans: gl.getUniformLocation(deskProg, 'uObjTrans')
     };
     meshLocs = {
       uViewProj: gl.getUniformLocation(meshProg, 'uViewProj'),
       uLightVP: gl.getUniformLocation(meshProg, 'uLightVP'),
       uRotCS: gl.getUniformLocation(meshProg, 'uRotCS'),
+      uObjTrans: gl.getUniformLocation(meshProg, 'uObjTrans'),
       uCamPos: gl.getUniformLocation(meshProg, 'uCamPos'),
+      uCamRight: gl.getUniformLocation(meshProg, 'uCamRight'),
+      uCamUp: gl.getUniformLocation(meshProg, 'uCamUp'),
       uKeyLight: gl.getUniformLocation(meshProg, 'uKeyLight'),
-      uShadowTex: gl.getUniformLocation(meshProg, 'uShadowTex')
+      uShadowTex: gl.getUniformLocation(meshProg, 'uShadowTex'),
+      uHasBg: gl.getUniformLocation(meshProg, 'uHasBg'),
+      uBgSharp: gl.getUniformLocation(meshProg, 'uBgSharp'),
+      uBgBlur: gl.getUniformLocation(meshProg, 'uBgBlur'),
+      uBgBlurAmt: gl.getUniformLocation(meshProg, 'uBgBlurAmt'),
+      uBgUv: gl.getUniformLocation(meshProg, 'uBgUv'),
+      uEnvAvg: gl.getUniformLocation(meshProg, 'uEnvAvg'),
+      uEnvTop: gl.getUniformLocation(meshProg, 'uEnvTop'),
+      uEnvBot: gl.getUniformLocation(meshProg, 'uEnvBot')
     };
 
     // Depth-only 512x512 Shadow Map FBO (NEAREST filtering works universally across 100% of WebGL 2 GPUs)
@@ -2738,14 +2836,22 @@
     ctx2d.save();
     ctx2d.scale(w / viewWidth, h / viewHeight);
 
-    const grad = ctx2d.createRadialGradient(
-      viewWidth * 0.5, viewHeight * 0.5, 40,
-      viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.72
-    );
-    grad.addColorStop(0, '#c8c0b4');
-    grad.addColorStop(1, '#827b71');
-    ctx2d.fillStyle = grad;
-    ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    const hasRealBg = Boolean(backdrop && backdrop.draw2DBackground(ctx2d, viewWidth, viewHeight, false));
+    if (!hasRealBg) {
+      const grad = ctx2d.createRadialGradient(
+        viewWidth * 0.5, viewHeight * 0.5, 40,
+        viewWidth * 0.5, viewHeight * 0.5, Math.max(viewWidth, viewHeight) * 0.72
+      );
+      grad.addColorStop(0, '#c8c0b4');
+      grad.addColorStop(1, '#827b71');
+      ctx2d.fillStyle = grad;
+      ctx2d.fillRect(0, 0, viewWidth, viewHeight);
+    } else {
+      const pose = backdrop.getPose();
+      ctx2d.translate(viewWidth * (0.5 + pose.objX), viewHeight * (0.5 + pose.objY));
+      ctx2d.scale(pose.objScale, pose.objScale);
+      ctx2d.translate(-viewWidth * 0.5, -viewHeight * 0.5);
+    }
 
     const theta = sim.state.angle;
     const ct = Math.cos(theta), st = Math.sin(theta);
@@ -2856,6 +2962,14 @@
     gl.viewport(0, 0, stage.width, stage.height);
     gl.clear(gl.DEPTH_BUFFER_BIT);
 
+    let bu = null;
+    if (backdrop) {
+      backdrop.bindWebGLTextures(gl, 0, 1);
+      bu = backdrop.getWebGLUniforms(viewWidth, viewHeight);
+    }
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, shadowDepthTex);
+
     // 2a. Seamless Studio Backdrop & Desk Plane with Live Rotating Cast Silhouette Shadow
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(false);
@@ -2867,9 +2981,18 @@
     gl.uniform3fv(deskLocs.uCamFwd, camState.fwd);
     gl.uniform1f(deskLocs.uTanHalfFov, camState.tanHalfFov);
     gl.uniformMatrix4fv(deskLocs.uLightVP, false, lightVP);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, shadowDepthTex);
-    gl.uniform1i(deskLocs.uShadowTex, 0);
+    gl.uniform1i(deskLocs.uShadowTex, 2);
+    if (bu) {
+      gl.uniform1i(deskLocs.uHasBg, bu.active);
+      gl.uniform1i(deskLocs.uBgSharp, 0);
+      gl.uniform1i(deskLocs.uBgBlur, 1);
+      gl.uniform1f(deskLocs.uBgBlurAmt, bu.blur);
+      gl.uniform4fv(deskLocs.uBgUv, bu.uvTrans);
+      gl.uniform4fv(deskLocs.uObjTrans, bu.objTrans);
+    } else {
+      gl.uniform1i(deskLocs.uHasBg, 0);
+      gl.uniform4f(deskLocs.uObjTrans, 0, 0, 1, 0);
+    }
     gl.bindVertexArray(emptyVao);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -2880,8 +3003,24 @@
     gl.uniformMatrix4fv(meshLocs.uViewProj, false, camState.viewProj);
     gl.uniformMatrix4fv(meshLocs.uLightVP, false, lightVP);
     gl.uniform3fv(meshLocs.uCamPos, camState.pos);
+    gl.uniform3fv(meshLocs.uCamRight, camState.right);
+    gl.uniform3fv(meshLocs.uCamUp, camState.up);
     gl.uniform3fv(meshLocs.uKeyLight, KEY_LIGHT_DIR);
-    gl.uniform1i(meshLocs.uShadowTex, 0);
+    gl.uniform1i(meshLocs.uShadowTex, 2);
+    if (bu) {
+      gl.uniform1i(meshLocs.uHasBg, bu.active);
+      gl.uniform1i(meshLocs.uBgSharp, 0);
+      gl.uniform1i(meshLocs.uBgBlur, 1);
+      gl.uniform1f(meshLocs.uBgBlurAmt, bu.blur);
+      gl.uniform4fv(meshLocs.uBgUv, bu.uvTrans);
+      gl.uniform4fv(meshLocs.uObjTrans, bu.objTrans);
+      gl.uniform3fv(meshLocs.uEnvAvg, bu.envAvg);
+      gl.uniform3fv(meshLocs.uEnvTop, bu.envTop);
+      gl.uniform3fv(meshLocs.uEnvBot, bu.envBot);
+    } else {
+      gl.uniform1i(meshLocs.uHasBg, 0);
+      gl.uniform4f(meshLocs.uObjTrans, 0, 0, 1, 0);
+    }
 
     // Stationary lower octagonal black walnut base
     gl.uniform2f(meshLocs.uRotCS, 1.0, 0.0);

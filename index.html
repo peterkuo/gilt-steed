@@ -67,6 +67,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./real-backdrop.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -143,16 +144,16 @@
         </span>
       </button>
     </div>
-    <section class="guide-box">
-      <h3 data-text="guideTitle">How to interact</h3>
-      <p data-text="guideBody">Flick or drag horizontally across the carved gilt turntable stand beneath the steed to spin the bronze sculpture on its ball bearings. Press and hold to steady it, drag slowly to admire every angle, or tap empty space to toggle the top bar.</p>
-      <p class="guide-note" data-text="audioHint">In Chinese, a fox on horseback (“Ma Shang Hu”) is a homophone for “immediate good fortune.” Turn off Silent mode on mobile to hear the brass bearing hum. Keys: Space/1–3 spin, Arrows inspect, R rest &amp; align, M sound.</p>
-    </section>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+    <section class="guide-box">
+      <h3 data-text="guideTitle">How to interact</h3>
+      <p data-text="guideBody">Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin it on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to toggle the top bar. You can also import a real photo as the backdrop in Help (or drag and paste an image), then adjust framing and depth blur and lock it onto your desk.</p>
+      <p class="guide-note" data-text="audioHint">In Chinese, a fox perched on horseback (“Ma Shang Hu”) is a homophone for “immediate good fortune.” Turn off Silent mode on mobile to hear the brass bearing hum. Keys: Space/1–3 spin, Arrows inspect, R rest &amp; align, M sound.</p>
+    </section>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>

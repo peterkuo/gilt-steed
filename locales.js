@@ -50,7 +50,7 @@ const messages = {
     "fullscreenEnter": "Full screen",
     "fullscreenExit": "Exit full screen",
     "guideTitle": "How to interact",
-    "guideBody": "Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin it on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to toggle the top bar.",
+    "guideBody": "Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin it on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to toggle the top bar. You can also import a real photo as the backdrop in Help (or drag and paste an image), then adjust framing and depth blur and lock it onto your desk.",
     "audioHint": "In Chinese, a fox perched on horseback (“Ma Shang Hu”) is a homophone for “immediate good fortune.” Turn off Silent mode on mobile to hear the brass bearing hum. Keys: Space/1–3 spin, Arrows inspect, R rest & align, M sound.",
     "shareText": "Gilt Fox & Steed — spin the carved gilt turntable stand beneath a 24K fire-gilt bronze Tang steed and perched little fox."
   },
@@ -103,7 +103,7 @@ const messages = {
     "fullscreenEnter": "全螢幕沉浸",
     "fullscreenExit": "退出全螢幕",
     "guideTitle": "把玩方式",
-    "guideBody": "手指或滑鼠橫向撥動下方的雕花鎏金旋轉支架（或直接撥動雕像），感受沉甸甸實心銅雕在滾珠軸承上的飛輪旋轉慣性。隨時按住可停穩、慢速拖曳可 360° 端詳唐馬與馬背小狐狸細節；輕點空白背景可喚回或隱藏頂列。",
+    "guideBody": "手指或滑鼠橫向撥動下方的雕花鎏金旋轉支架（或直接撥動雕像），感受沉甸甸實心銅雕在滾珠軸承上的飛輪旋轉慣性。隨時按住可停穩、慢速拖曳可 360° 端詳唐馬與馬背小狐狸細節；輕點空白背景可喚回或隱藏頂列。亦可在「？」選單匯入實景照片當背景（支援拖放或貼上圖片），透過「調整構圖」對齊桌面位置與景深柔焦後鎖定。",
     "audioHint": "馬背載著靈狐諧音「馬上福」，撥轉底座寓意時來運轉。手機與平板請關閉實體靜音鍵以聽見細膩黃銅滾珠軸承聲。鍵盤：空白鍵／1–3 撥轉、左右方向鍵微轉端詳、R 停回觀賞角、M 切換靜音。",
     "shareText": "馬上狐 — 親手撥轉下方的雕花鎏金轉盤支架，賞玩 24K 鎏金唐馬與馬背小狐狸「馬上福」流轉光影。"
   },
@@ -156,7 +156,7 @@ const messages = {
     "fullscreenEnter": "全屏沉浸",
     "fullscreenExit": "退出全屏",
     "guideTitle": "把玩方式",
-    "guideBody": "手指或鼠标横向拨动下方的雕花鎏金旋转支架（或直接拨动雕像），感受沉甸甸实心铜雕在滚珠轴承上的飞轮旋转惯性。随时按住可停稳、慢速拖拽可 360° 端详唐马与马背小狐狸细节；轻点空白处可唤回或隐藏顶栏。",
+    "guideBody": "手指或鼠标横向拨动下方的雕花鎏金旋转支架（或直接拨动雕像），感受沉甸甸实心铜雕在滚珠轴承上的飞轮旋转惯性。随时按住可停稳、慢速拖拽可 360° 端详唐马与马背小狐狸细节；轻点空白处可唤回或隐藏顶栏。也可在“？”菜单导入实景照片作为背景（支持拖放或粘贴图片），通过“调整构图”对齐桌面位置与景深柔焦后锁定。",
     "audioHint": "马背载着灵狐谐音“马上福”，拨转底座寓意时来运转。手机与平板请关闭实体静音键以听见细腻黄铜滚珠轴承声。键盘：空格键／1–3 拨转、左右方向键微转端详、R 停回观赏角、M 切换静音。",
     "shareText": "马上狐 — 亲手拨转下方的雕花鎏金转盘支架，赏玩 24K 鎏金唐马与马背小狐狸“马上福”流转光影。"
   },
@@ -209,7 +209,7 @@ const messages = {
     "fullscreenEnter": "全画面表示",
     "fullscreenExit": "全画面を終了",
     "guideTitle": "鑑賞と遊び方",
-    "guideBody": "馬の下にある彫金回転台（または像本体）を横に払うと、ボールベアリングの重厚な慣性で金銅像が回転します。指で押さえて止めたり、ゆっくり360°回して唐馬と背中の子狐の造形を眺めたりできます。余白タップで上部バーを切り替えられます。",
+    "guideBody": "馬の下にある彫金回転台（または像本体）を横に払うと、ボールベアリングの重厚な慣性で金銅像が回転します。指で押さえて止めたり、ゆっくり360°回して唐馬と背中の子狐の造形を眺めたりできます。余白タップで上部バーを切り替えられます。「？」メニューから実景写真を背景に読み込むこともでき（ドラッグ＆ドロップや貼り付けにも対応）、「構図を調整」で机の位置と背景ぼかしを合わせて固定できます。",
     "audioHint": "中国語で「馬上狐」は「馬上福（すぐに福が訪れる）」に通じる縁起物です。スマートフォンではマナーモードを解除すると真鍮ベアリングの回転音が響きます。キー操作：Space／1〜3で回転、左右キーで微調整、Rで正面静止、Mで消音。",
     "shareText": "馬上狐 — 彫金回転台を指で回し、24K鍍金の駿馬と背中の子狐に流れる光と陰影を楽しめます。"
   },
@@ -262,7 +262,7 @@ const messages = {
     "fullscreenEnter": "전체 화면",
     "fullscreenExit": "전체 화면 종료",
     "guideTitle": "감상 및 조작 방법",
-    "guideBody": "조각상 아래의 도금 회전 받침대를 가로로 튕기거나 드래그하면 묵직한 청동 관성으로 볼 베어링 위에서 회전합니다. 눌러서 멈추거나 천천히 360° 돌려 준마와 등 위 아기 여우의 디테일을 감상하세요. 빈 공간을 탭하면 상단 바를 숨기거나 표시합니다.",
+    "guideBody": "조각상 아래의 도금 회전 받침대를 가로로 튕기거나 드래그하면 묵직한 청동 관성으로 볼 베어링 위에서 회전합니다. 눌러서 멈추거나 천천히 360° 돌려 준마와 등 위 아기 여우의 디테일을 감상하세요. 빈 공간을 탭하면 상단 바를 숨기거나 표시합니다. 도움말(?)에서 실제 사진을 배경으로 불러오고(드래그 앤 드롭·붙여넣기 지원) ‘구도 조정’으로 책상 위치와 배경 흐림을 맞춘 뒤 고정할 수도 있습니다.",
     "audioHint": "말 위의 여우(마상호)는 ‘곧바로 복이 온다(마상복)’와 발음이 같은 길상 오브제입니다. 모바일에서는 무음 모드를 해제해야 황동 베어링 울림이 들립니다. 키보드: Space/1–3 회전, 화살표 미세 회전, R 정렬 정지, M 음소거.",
     "shareText": "마상호 금동상 — 아래쪽 도금 회전 받침대를 돌려 준마와 등 위 아기 여우에 흐르는 황금빛 반사를 감상해 보세요."
   },
@@ -315,7 +315,7 @@ const messages = {
     "fullscreenEnter": "Pantalla completa",
     "fullscreenExit": "Salir de pantalla completa",
     "guideTitle": "Cómo interactuar",
-    "guideBody": "Desliza o impulsa horizontalmente el soporte giratorio dorado debajo del corcel para hacer girar la escultura sobre sus rodamientos. Mantén pulsado para frenarla, gira lento 360° para admirar cada relieve o toca el fondo vacío para mostrar u ocultar la barra superior.",
+    "guideBody": "Desliza o impulsa horizontalmente el soporte giratorio dorado debajo del corcel para hacer girar la escultura sobre sus rodamientos. Mantén pulsado para frenarla, gira lento 360° para admirar cada relieve o toca el fondo vacío para mostrar u ocultar la barra superior. En Ayuda (?) también puedes importar una foto real como fondo (o arrastrar y pegar una imagen) y ajustar el encuadre y el desenfoque antes de bloquearlo sobre tu mesa.",
     "audioHint": "En chino, un zorro a caballo («Ma Shang Hu») suena igual que «buena fortuna inmediata». Desactiva el modo silencio en móviles para oír el zumbido del rodamiento de latón. Teclas: Espacio/1–3 girar, Flechas inspeccionar, R alinear, M sonido.",
     "shareText": "Zorro y Corcel Dorado — impulsa el soporte giratorio de bronce dorado de 24K y observa los reflejos sobre el corcel y el pequeño zorro."
   },
@@ -368,7 +368,7 @@ const messages = {
     "fullscreenEnter": "Tela cheia",
     "fullscreenExit": "Sair da tela cheia",
     "guideTitle": "Como interagir",
-    "guideBody": "Impulsione ou arraste horizontalmente o suporte giratório dourado abaixo do corcel para girar a escultura em seus rolamentos de esferas. Segure para estabilizar, gire lentamente em 360° para apreciar cada detalhe ou toque no fundo vazio para alternar a barra superior.",
+    "guideBody": "Impulsione ou arraste horizontalmente o suporte giratório dourado abaixo do corcel para girar a escultura em seus rolamentos de esferas. Segure para estabilizar, gire lentamente em 360° para apreciar cada detalhe ou toque no fundo vazio para alternar a barra superior. Em Ajuda (?), você também pode importar uma foto real como fundo (ou arrastar e colar uma imagem) e ajustar o enquadramento e o desfoque para alinhar à mesa.",
     "audioHint": "Em chinês, uma raposa a cavalo (“Ma Shang Hu”) tem o mesmo som de “boa sorte imediata”. Desative o modo silencioso no celular para ouvir o rolamento de latão. Teclas: Espaço/1–3 girar, Setas inspecionar, R alinhar, M som.",
     "shareText": "Raposa e Corcel Dourado — gire o suporte entalhado em bronze dourado 24K e admire o brilho sobre o corcel e a pequena raposa."
   },
@@ -421,7 +421,7 @@ const messages = {
     "fullscreenEnter": "Plein écran",
     "fullscreenExit": "Quitter le plein écran",
     "guideTitle": "Comment manipuler",
-    "guideBody": "Effleurez ou faites glisser horizontalement le plateau tournant doré sous le destrier pour lancer la sculpture sur son roulement à billes. Maintenez appuyé pour l’immobiliser, tournez lentement sur 360° pour admirer le renard et la selle ciselée, ou touchez le fond pour afficher la barre supérieure.",
+    "guideBody": "Effleurez ou faites glisser horizontalement le plateau tournant doré sous le destrier pour lancer la sculpture sur son roulement à billes. Maintenez appuyé pour l’immobiliser, tournez lentement sur 360° pour admirer le renard et la selle ciselée, ou touchez le fond pour afficher la barre supérieure. Dans l’Aide (?), vous pouvez aussi importer une photo réelle en arrière-plan (ou glisser-déposer et coller une image), puis ajuster le cadrage et le flou avant de verrouiller.",
     "audioHint": "En chinois, un renard à cheval (« Ma Shang Hu ») est un homophone de « bonheur immédiat ». Sur mobile, coupez le mode silencieux pour entendre le roulement en laiton. Clavier : Espace/1–3 tourner, Flèches observer, R cadrer, M son.",
     "shareText": "Renard et Destrier Doré — lancez le socle tournant à billes et admirez les reflets d’or 24 carats sur le destrier et le petit renard."
   },
@@ -474,7 +474,7 @@ const messages = {
     "fullscreenEnter": "Vollbild",
     "fullscreenExit": "Vollbild beenden",
     "guideTitle": "Bedienung",
-    "guideBody": "Streichen oder schnippen Sie horizontal über den verzierten goldenen Drehsockel unter dem Ross, um die schwere Bronzeskulptur auf ihrem Kugellager rotieren zu lassen. Halten zum Stoppen, langsam um 360° drehen zum Betrachten, oder ins Leere tippen für die Kopfleiste.",
+    "guideBody": "Streichen oder schnippen Sie horizontal über den verzierten goldenen Drehsockel unter dem Ross, um die schwere Bronzeskulptur auf ihrem Kugellager rotieren zu lassen. Halten zum Stoppen, langsam um 360° drehen zum Betrachten, oder ins Leere tippen für die Kopfleiste. Über die Hilfe (?) können Sie zudem ein echtes Foto als Hintergrund importieren (auch per Drag-and-drop oder Einfügen) sowie Bildausschnitt und Unschärfe passend zum Tisch ausrichten und sperren.",
     "audioHint": "Im Chinesischen klingt „Fuchs auf dem Pferd“ (Ma Shang Hu) wie „sofortiges Glück“. Auf Mobilgeräten den Stummmodus ausschalten, um das Messinglager zu hören. Tasten: Leertaste/1–3 drehen, Pfeile fein drehen, R ausrichten, M Ton.",
     "shareText": "Vergoldeter Fuchs & Ross — drehen Sie den kugelgelagerten Sockel dieser feuervergoldeten 24K-Bronzeskulptur."
   },
@@ -527,7 +527,7 @@ const messages = {
     "fullscreenEnter": "Schermo intero",
     "fullscreenExit": "Esci da schermo intero",
     "guideTitle": "Come interagire",
-    "guideBody": "Spingi o trascina orizzontalmente il supporto girevole dorato sotto il destriero per far ruotare la scultura sul cuscinetto a sfere. Tieni premuto per fermarla, ruota lentamente a 360° per ammirare ogni dettaglio o tocca lo sfondo per la barra superiore.",
+    "guideBody": "Spingi o trascina orizzontalmente il supporto girevole dorato sotto il destriero per far ruotare la scultura sul cuscinetto a sfere. Tieni premuto per fermarla, ruota lentamente a 360° per ammirare ogni dettaglio o tocca lo sfondo per la barra superiore. Nella Guida (?) puoi anche importare una foto reale come sfondo (o trascinare e incollare un’immagine), regolare inquadratura e sfocatura sul tavolo e bloccare la posizione.",
     "audioHint": "In cinese, una volpe a cavallo («Ma Shang Hu») suona come «fortuna immediata». Su telefono disattiva il silenzioso per udire il ronzio del cuscinetto in ottone. Tasti: Spazio/1–3 ruota, Frecce esplora, R allinea, M audio.",
     "shareText": "Volpe e Destriero Dorato — fai ruotare la base cesellata e ammira i riflessi d’oro 24K sul destriero e sulla piccola volpe."
   },
@@ -580,7 +580,7 @@ const messages = {
     "fullscreenEnter": "Полный экран",
     "fullscreenExit": "Выйти из полного экрана",
     "guideTitle": "Как взаимодействовать",
-    "guideBody": "Толкните или потяните по горизонтали резную золочёную поворотную подставку под конём, чтобы раскрутить тяжёлую бронзовую скульптуру на шарикоподшипнике. Удерживайте для остановки, медленно вращайте на 360° для осмотра деталей; касание фона скрывает верхнюю панель.",
+    "guideBody": "Толкните или потяните по горизонтали резную золочёную поворотную подставку под конём, чтобы раскрутить тяжёлую бронзовую скульптуру на шарикоподшипнике. Удерживайте для остановки, медленно вращайте на 360° для осмотра деталей; касание фона скрывает верхнюю панель. В меню «Справка» (?) можно загрузить реальное фото для фона (или перетащить и вставить изображение), настроить кадрирование и размытие под стол и закрепить позицию.",
     "audioHint": "По-китайски «лис на коне» (Ма Шан Ху) созвучно пожеланию «счастья прямо сейчас». На телефоне выключите беззвучный режим, чтобы слышать шорох латунного подшипника. Клавиши: Пробел/1–3 вращать, Стрелки обзор, R ракурс, M звук.",
     "shareText": "Золочёный лис на коне — раскрутите резную подставку и полюбуйтесь переливами золота 24К на бронзовом скакуне и лисёнке."
   },
@@ -633,7 +633,7 @@ const messages = {
     "fullscreenEnter": "Tam ekran",
     "fullscreenExit": "Tam ekrandan çık",
     "guideTitle": "Nasıl kullanılır",
-    "guideBody": "Heykelin altındaki işlemeli altın döner kaideyi yatay olarak itip sürükleyerek bronz heykeli bilyalı rulmanı üzerinde döndürün. Durdurmak için basılı tutun, her detayı görmek için 360° yavaşça çevirin veya üst çubuk için boş alana dokunun.",
+    "guideBody": "Heykelin altındaki işlemeli altın döner kaideyi yatay olarak itip sürükleyerek bronz heykeli bilyalı rulmanı üzerinde döndürün. Durdurmak için basılı tutun, her detayı görmek için 360° yavaşça çevirin veya üst çubuk için boş alana dokunun. Yardım (?) menüsünden gerçek bir fotoğrafı arka plan olarak içe aktarabilir (veya sürükleyip yapıştırabilir), kadrajı ve alan derinliğini masanıza göre ayarlayıp kilitleyebilirsiniz.",
     "audioHint": "Çincede at sırtındaki tilki (“Ma Shang Hu”), “anında uğur ve mutluluk” ile eş seslidir. Telefonda pirinç rulman tınısını duymak için sessiz modu kapatın. Tuşlar: Boşluk/1–3 döndür, Oklar incele, R hizala, M ses.",
     "shareText": "Yaldızlı Tilki ve At — işlemeli döner kaideyi çevirin ve 24 ayar yaldızlı bronz heykel üzerindeki ışık oyunlarını izleyin."
   },
@@ -686,7 +686,7 @@ const messages = {
     "fullscreenEnter": "ملء الشاشة",
     "fullscreenExit": "إنهاء ملء الشاشة",
     "guideTitle": "طريقة التفاعل",
-    "guideBody": "ادفع أو اسحب أفقيًا القاعدة الدوّارة المذهّبة أسفل الجواد لتدوير التمثال البرونزي على محمل الكريات. اضغط مطولًا لتثبيته، أو أدره ببطء ٣٦٠ درجة لتأمّل تفاصيل الجواد والثعلب الصغير، والمس الخلفية لإظهار الشريط العلوي أو إخفائه.",
+    "guideBody": "ادفع أو اسحب أفقيًا القاعدة الدوّارة المذهّبة أسفل الجواد لتدوير التمثال البرونزي على محمل الكريات. اضغط مطولًا لتثبيته، أو أدره ببطء ٣٦٠ درجة لتأمّل تفاصيل الجواد والثعلب الصغير، والمس الخلفية لإظهار الشريط العلوي أو إخفائه. كما يمكنك من قائمة المساعدة (؟) استيراد صورة حقيقية كخلفية (أو سحب صورة ولصقها)، ثم ضبط التأطير وعزل الخلفية لمحاذاتها مع مكتبك وتثبيتها.",
     "audioHint": "في الثقافة الصينية يتجانس لفظ «ثعلب على ظهر جواد» مع معنى «الحظ السعيد الفوري». أوقف الوضع الصامت في الهاتف لسماع رنين محمل النحاس. المفاتيح: المسافة/1–3 للتدوير، الأسهم للتفحّص، R للمحاذاة، M للصوت.",
     "shareText": "الثعلب والجواد المذهّب — أدر القاعدة المنقوشة وتأمّل انعكاسات الذهب عيار ٢٤ على الجواد والثعلب الصغير."
   },
@@ -739,7 +739,7 @@ const messages = {
     "fullscreenEnter": "फ़ुल स्क्रीन",
     "fullscreenExit": "फ़ुल स्क्रीन से बाहर",
     "guideTitle": "कैसे चलाएँ",
-    "guideBody": "अश्व के नीचे बने नक्काशीदार स्वर्ण स्टैंड को क्षैतिज रूप से झटका दें या खींचें ताकि कांस्य मूर्ति बॉल-बेयरिंग पर सुगमता से घूमे। रोकने के लिए दबाकर रखें, हर कोण से देखने के लिए धीरे-धीरे 360° घुमाएँ, और ऊपरी पट्टी के लिए खाली जगह टैप करें।",
+    "guideBody": "अश्व के नीचे बने नक्काशीदार स्वर्ण स्टैंड को क्षैतिज रूप से झटका दें या खींचें ताकि कांस्य मूर्ति बॉल-बेयरिंग पर सुगमता से घूमे। रोकने के लिए दबाकर रखें, हर कोण से देखने के लिए धीरे-धीरे 360° घुमाएँ, और ऊपरी पट्टी के लिए खाली जगह टैप करें। सहायता (?) मेन्यू से आप असली फ़ोटो को पृष्ठभूमि में लगा सकते हैं (ड्रैग-ड्रॉप या पेस्ट भी समर्थित है) और फ़्रेमिंग व धुंधलापन मेज़ के अनुसार सेट करके लॉक कर सकते हैं।",
     "audioHint": "चीनी परंपरा में घोड़े पर लोमड़ी (‘मा शांग हू’) का उच्चारण ‘तुरंत सौभाग्य’ जैसा होता है। फ़ोन पर पीतल बेयरिंग की गूँज सुनने के लिए साइलेंट मोड बंद करें। कुंजियाँ: Space/1–3 घुमाएँ, तीर सूक्ष्म घुमाव, R संरेखित, M ध्वनि।",
     "shareText": "स्वर्ण लोमड़ी और अश्व — नक्काशीदार स्टैंड को घुमाएँ और 24K स्वर्ण कांस्य मूर्ति पर प्रकाश की झलक देखें।"
   },
@@ -792,7 +792,7 @@ const messages = {
     "fullscreenEnter": "পূর্ণ স্ক্রিন",
     "fullscreenExit": "পূর্ণ স্ক্রিন বন্ধ করুন",
     "guideTitle": "কীভাবে ব্যবহার করবেন",
-    "guideBody": "ঘোড়ার নিচের খোদাই করা সোনালি ঘূর্ণায়মান স্ট্যান্ডটি আড়াআড়ি আলতো করে ঠেলুন বা টানুন, যাতে ভারী ব্রোঞ্জ ভাস্কর্যটি বল-বেয়ারিংয়ের ওপর মসৃণভাবে ঘোরে। থামাতে চেপে ধরুন, ৩৬০° ধীরে ঘুরিয়ে প্রতিটি সূক্ষ্ম কাজ দেখুন, আর উপরের বারের জন্য ফাঁকা জায়গায় ট্যাপ করুন।",
+    "guideBody": "ঘোড়ার নিচের খোদাই করা সোনালি ঘূর্ণায়মান স্ট্যান্ডটি আড়াআড়ি আলতো করে ঠেলুন বা টানুন, যাতে ভারী ব্রোঞ্জ ভাস্কর্যটি বল-বেয়ারিংয়ের ওপর মসৃণভাবে ঘোরে। থামাতে চেপে ধরুন, ৩৬০° ধীরে ঘুরিয়ে প্রতিটি সূক্ষ্ম কাজ দেখুন, আর উপরের বারের জন্য ফাঁকা জায়গায় ট্যাপ করুন। সহায়তা (?) মেনু থেকে বাস্তব ছবি পটভূমি হিসেবে যোগ করতে পারেন (ড্র্যাগ-অ্যান্ড-ড্রপ বা পেস্টও করা যায়) এবং ফ্রেমিং ও ঝাপসা ভাব টেবিলের সাথে মিলিয়ে লক করতে পারেন।",
     "audioHint": "চীনা ভাষায় ঘোড়ার পিঠে শিয়াল (‘মা শাং হু’) উচ্চারণে ‘তাৎক্ষণিক সৌভাগ্য’-এর সমার্থক। ফোনে পিতলের বেয়ারিংয়ের মৃদু গুঞ্জন শুনতে সাইলেন্ট মোড বন্ধ রাখুন। কীবোর্ড: Space/1–3 ঘোরান, তীর সূক্ষ্ম ঘূর্ণন, R স্থির, M শব্দ।",
     "shareText": "স্বর্ণমণ্ডিত শিয়াল ও অশ্ব — খোদাই করা স্ট্যান্ডটি ঘুরিয়ে ২৪ ক্যারেট সোনালি ব্রোঞ্জ ভাস্কর্যে আলোর খেলা উপভোগ করুন।"
   },
@@ -845,7 +845,7 @@ const messages = {
     "fullscreenEnter": "Layar penuh",
     "fullscreenExit": "Keluar layar penuh",
     "guideTitle": "Cara bermain",
-    "guideBody": "Sentil atau geser secara horizontal dudukan putar berukir emas di bawah kuda untuk memutar patung perunggu di atas bantalan bolanya. Tahan untuk menghentikan, putar perlahan 360° untuk mengagumi detailnya, atau ketuk area kosong untuk menampilkan bilah atas.",
+    "guideBody": "Sentil atau geser secara horizontal dudukan putar berukir emas di bawah kuda untuk memutar patung perunggu di atas bantalan bolanya. Tahan untuk menghentikan, putar perlahan 360° untuk mengagumi detailnya, atau ketuk area kosong untuk menampilkan bilah atas. Di menu Bantuan (?), Anda juga dapat mengimpor foto asli sebagai latar (atau seret dan tempel gambar), lalu mengatur komposisi serta efek buram agar menyatu dengan meja sebelum menguncinya.",
     "audioHint": "Dalam bahasa Tionghoa, rubah di punggung kuda (“Ma Shang Hu”) terdengar sama dengan “keberuntungan seketika”. Matikan mode senyap di ponsel agar dengung bantalan kuningan terdengar. Tombol: Spasi/1–3 putar, Panah amati, R sejajarkan, M suara.",
     "shareText": "Rubah & Kuda Sepuh Emas — putar dudukan berukirnya dan nikmati kilau emas 24K pada kuda dan rubah kecil."
   },
@@ -898,7 +898,7 @@ const messages = {
     "fullscreenEnter": "Toàn màn hình",
     "fullscreenExit": "Thoát toàn màn hình",
     "guideTitle": "Cách thưởng lãm",
-    "guideBody": "Gảy hoặc kéo ngang phần đế xoay chạm khắc mạ vàng bên dưới tuấn mã để xoay bức tượng đồng đầm tay trên vòng bi. Nhấn giữ để dừng, kéo chậm 360° để ngắm trọn từng đường nét của ngựa và chú cáo nhỏ; chạm vùng trống để ẩn/hiện thanh trên.",
+    "guideBody": "Gảy hoặc kéo ngang phần đế xoay chạm khắc mạ vàng bên dưới tuấn mã để xoay bức tượng đồng đầm tay trên vòng bi. Nhấn giữ để dừng, kéo chậm 360° để ngắm trọn từng đường nét của ngựa và chú cáo nhỏ; chạm vùng trống để ẩn/hiện thanh trên. Trong mục Hướng dẫn (?), bạn cũng có thể nhập ảnh thật làm nền (hỗ trợ kéo thả hoặc dán ảnh), căn chỉnh bố cục và độ mờ hậu cảnh khớp với mặt bàn rồi khóa lại.",
     "audioHint": "Trong tiếng Hoa, cáo trên lưng ngựa (“Mã Thượng Hồ”) đồng âm với “Mã Thượng Phúc” — phúc lành đến ngay. Trên điện thoại hãy tắt chế độ im lặng để nghe tiếng vòng bi đồng thau. Phím: Space/1–3 xoay, Mũi tên ngắm kỹ, R về góc chuẩn, M âm thanh.",
     "shareText": "Cáo Vàng Trên Lưng Ngựa — xoay chiếc đế chạm khắc để ngắm ánh vàng 24K lưu chuyển trên tuấn mã và chú cáo nhỏ “Mã Thượng Phúc”."
   },
@@ -951,7 +951,7 @@ const messages = {
     "fullscreenEnter": "เต็มหน้าจอ",
     "fullscreenExit": "ออกจากเต็มหน้าจอ",
     "guideTitle": "วิธีเล่นและชื่นชม",
-    "guideBody": "ปัดหรือลากแนวนอนที่แท่นหมุนกะไหล่ทองแกะสลักด้านล่างตัวม้า เพื่อหมุนประติมากรรมสำริดบนตลับลูกปืน กดค้างไว้เพื่อหยุดนิ่ง ลากช้าๆ รอบ 360° เพื่อชมรายละเอียดม้าและจิ้งจอกน้อย หรือแตะพื้นที่ว่างเพื่อสลับแถบด้านบน",
+    "guideBody": "ปัดหรือลากแนวนอนที่แท่นหมุนกะไหล่ทองแกะสลักด้านล่างตัวม้า เพื่อหมุนประติมากรรมสำริดบนตลับลูกปืน กดค้างไว้เพื่อหยุดนิ่ง ลากช้าๆ รอบ 360° เพื่อชมรายละเอียดม้าและจิ้งจอกน้อย หรือแตะพื้นที่ว่างเพื่อสลับแถบด้านบน นอกจากนี้ยังนำเข้ารูปถ่ายจริงเป็นพื้นหลังได้ในเมนูวิธีใช้ (?) (รองรับการลากวางและวางรูปภาพ) พร้อมปรับองค์ประกอบและระยะชัดลึกให้เข้ากับโต๊ะแล้วล็อกตำแหน่งได้",
     "audioHint": "ในภาษาจีน จิ้งจอกบนหลังม้า (“หม่าซ่างหู”) พ้องเสียงกับคำว่า “โชคดีมาถึงทันใด” บนมือถือโปรดปิดโหมดเงียบเพื่อฟังเสียงลูกปืนทองเหลือง ปุ่มลัด: Space/1–3 หมุน, ลูกศรหมุนละเอียด, R จัดมุมพัก, M เสียง",
     "shareText": "จิ้งจอกทองบนหลังม้า — หมุนแท่นแกะสลักเพื่อชมประกายทอง 24K ที่ไหลรินบนม้าสำริดและจิ้งจอกน้อยมงคล"
   }

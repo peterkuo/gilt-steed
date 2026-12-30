@@ -2,7 +2,7 @@
 
 A full-screen, tactile 24K fire-gilt bronze desk sculpture of a Tang Dynasty steed carrying an auspicious perched little fox (“Ma Shang Hu”, a Chinese homophone for immediate good fortune) atop a precision ball-bearing turntable stand — built for iPhone, iPad, Android phones and tablets, and desktop browsers with zero external 3D models or image assets.
 
-Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin the bronze flywheel on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to show or hide the top bar.
+Flick or drag horizontally across the carved gilt turntable stand beneath the steed (or directly on the sculpture) to spin the bronze flywheel on its ball bearings. Press and hold to steady it, drag slowly 360° to admire every detail, or tap empty space to show or hide the top bar. You can also import your own desk photo as the backdrop in Help (or drag-and-drop / paste an image), align framing and depth blur, and lock it in place so the 24K fire-gilt bronze reflects your room and casts a live rotating shadow onto your desk.
 
 ## Page views
 
@@ -18,7 +18,7 @@ With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open
 
 For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
 
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language and bearing sound preferences are saved locally.
+Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language, bearing sound, and optional local backdrop photo preferences are saved locally (`localStorage` / `IndexedDB`).
 
 ## Version history
 
