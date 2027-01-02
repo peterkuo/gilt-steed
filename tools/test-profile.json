@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v002",
+  "checkedVersion": "v003",
   "sources": [
     {
       "id": "devices",
@@ -51,11 +51,23 @@
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [430, 932]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "單指橫撥下方轉盤支架或雕像即可滑順旋轉、按住即停且任何角度均不裁切底座或馬背狐耳",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 著色投影繪製並維持相同轉盤物理互動",
           "reason": "手機單手直向撥轉支架與 360 度端詳主力情境"
@@ -70,11 +82,23 @@
           "hardware": [],
           "orientation": "landscape",
           "css": {
-            "min": [740, 360],
-            "sample": [844, 390],
-            "max": [1366, 1024]
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "橫向旋轉後鏡頭與雕像高度完整適配且轉盤支架好撥不遮擋",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 著色投影繪製",
           "reason": "手機與平板橫放桌面擺飾情境"
@@ -90,11 +114,23 @@
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [640, 480],
-            "sample": [1280, 800],
-            "max": [1920, 1080]
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "滑鼠拖曳、滾輪或鍵盤 Space／1–3／方向鍵／R／M 皆可完整操作撥轉、微轉端詳、停回觀賞角與音效",
           "fallback": "WebGL 2 不可用時自動降級至 Canvas 2D 著色投影繪製",
           "reason": "桌面瀏覽器與分割視窗主力情境"
@@ -120,11 +156,23 @@
           "hardware": [],
           "orientation": "portrait",
           "css": {
-            "min": [360, 740],
-            "sample": [390, 844],
-            "max": [430, 932]
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              430,
+              932
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "輕點空白背景可喚回或隱藏頂列，所有按鈕熱區 ≥ 44px 無遮擋",
           "fallback": "不支援原生全螢幕 API 時自動隱藏全螢幕按鈕並維持 100dvh 滿版",
           "reason": "行動端頂列喚醒與設定可達性驗收（R243/R244）"
@@ -140,11 +188,23 @@
           "hardware": [],
           "orientation": "any",
           "css": {
-            "min": [640, 480],
-            "sample": [1280, 800],
-            "max": [1920, 1080]
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
           },
-          "dpr": [1, 2],
+          "dpr": [
+            1,
+            2
+          ],
           "minimum": "滑鼠移近頂緣、點擊空白處或按 Tab／?／Esc 均可喚回頂列並操作設定",
           "fallback": "剪貼簿受限時分享提供文字複製備援並顯示 Toast",
           "reason": "桌面端鍵鼠無障礙喚醒與設定驗收"
